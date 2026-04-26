@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Solytec · News</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, 'Helvetica Neue', sans-serif;
+        }
+
+        /* Light mode (default) */
+        :root {
+            --bg-primary: #e8f3e9;
+            --bg-secondary: rgba(200, 225, 210, 0.9);
+            --text-primary: #1a3a2a;
+            --text-secondary: #2a4a36;
+            --accent-primary: #2a8c4a;
+            --accent-secondary: #3fa86a;
+            --border-color: #4a9b6a;
+            --card-bg: rgba(230, 245, 235, 0.98);
+            --header-bg: rgba(220, 240, 225, 0.98);
+            --footer-bg: #c0ddcc;
+            --shadow-color: rgba(0,0,0,0.1);
+            --news-bg: #ffffff;
+        }
+
+        /* Dark mode */
+        .dark-mode {
+            --bg-primary: #0b261b;
+            --bg-secondary: rgba(12, 35, 22, 0.7);
+            --text-primary: #f0f7e6;
+            --text-secondary: #e2f0da;
+            --accent-primary: #3faa5e;
+            --accent-secondary: #7ed18c;
+            --border-color: #6aa57a;
+            --card-bg: rgba(18, 38, 28, 0.9);
+            --header-bg: rgba(8, 28, 18, 0.95);
+            --footer-bg: #0a2419;
+            --shadow-color: rgba(0,0,0,0.7);
+            --news-bg: #1a2a1f;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Fixed Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0.8rem 2rem;
+            border-bottom: 2px solid var(--accent-secondary);
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--accent-secondary);
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(130deg, var(--accent-secondary), var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--accent-primary);
+            color: #0b261b;
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 2px solid var(--accent-secondary);
+            color: var(--text-primary);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg);
+            background: var(--accent-primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 120px 2rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .news-hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem;
+            background: var(--bg-secondary);
+            backdrop-filter: blur(10px);
+            border-radius: 60px 20px 60px 20px;
+            border: 1px solid var(--accent-secondary);
+            box-shadow: 0 25px 40px -12px var(--shadow-color);
+        }
+
+        .news-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(130deg, var(--accent-secondary), var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .news-hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.8rem 1.8rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--accent-primary);
+            color: #082012;
+            border-color: var(--accent-secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Featured Post (جريدة كبيرة) */
+        .featured-post {
+            background: var(--news-bg);
+            border-radius: 40px 20px 40px 20px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            box-shadow: 0 20px 40px -12px var(--shadow-color);
+            transition: transform 0.3s ease;
+        }
+
+        .featured-post:hover {
+            transform: translateY(-10px);
+        }
+
+        .featured-image {
+            height: 100%;
+            min-height: 300px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .featured-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: var(--accent-primary);
+            color: #082012;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .featured-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-secondary);
+        }
+
+        .featured-content p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .read-more {
+            color: var(--accent-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s ease;
+        }
+
+        .read-more:hover {
+            gap: 12px;
+        }
+
+        /* News Grid (بوستات وجرايد) */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .news-card {
+            background: var(--news-bg);
+            border-radius: 30px 15px 30px 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -8px var(--shadow-color);
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -12px var(--shadow-color);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-date {
+            font-size: 0.8rem;
+            color: var(--accent-secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .news-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--accent-secondary);
+        }
+
+        .news-content p {
+            color: var(--text-secondary);
+            line-height: 1.5;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Magazine Section (مجلة) */
+        .magazine-section {
+            margin-bottom: 3rem;
+        }
+
+        .magazine-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .magazine-header h2 {
+            font-size: 2rem;
+            color: var(--accent-secondary);
+        }
+
+        .magazine-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .magazine-card {
+            background: var(--news-bg);
+            border-radius: 30px 15px 30px 15px;
+            display: flex;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .magazine-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -10px var(--shadow-color);
+        }
+
+        .magazine-image {
+            width: 40%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .magazine-content {
+            width: 60%;
+            padding: 1.5rem;
+        }
+
+        .magazine-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--accent-secondary);
+        }
+
+        .magazine-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        /* Social Media Posts */
+        .social-posts {
+            margin-bottom: 3rem;
+        }
+
+        .social-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .social-header h2 {
+            font-size: 2rem;
+            color: var(--accent-secondary);
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .social-card {
+            background: var(--news-bg);
+            border-radius: 30px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .social-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-secondary);
+        }
+
+        .social-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-card .fab.fa-facebook { color: #1877f2; }
+        .social-card .fab.fa-twitter { color: #1da1f2; }
+        .social-card .fab.fa-instagram { color: #e4405f; }
+
+        .social-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .social-date {
+            font-size: 0.8rem;
+            color: var(--accent-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--footer-bg);
+            color: var(--text-primary);
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 4rem;
+            border-top: 3px solid var(--accent-secondary);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-secondary);
+            transform: translateX(5px);
+        }
+
+        .footer-section i {
+            color: var(--accent-secondary);
+            width: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            font-size: 1.8rem;
+            display: inline-block;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .news-grid,
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .featured-post {
+                grid-template-columns: 1fr;
+            }
+            
+            .magazine-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .magazine-card {
+                flex-direction: column;
+            }
+            
+            .magazine-image {
+                width: 100%;
+                height: 180px;
+            }
+            
+            .magazine-content {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .nav-links {
+                justify-content: center;
+                gap: 0.8rem;
+            }
+            
+            .nav-links a {
+                font-size: 0.9rem;
+                padding: 0.3rem 0.8rem;
+            }
+            
+            .header {
+                padding: 0.5rem 1rem;
+            }
+            
+            .main-content {
+                padding: 140px 1rem 3rem;
+            }
+            
+            .news-grid,
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .news-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .category-tabs {
+                gap: 0.5rem;
+            }
+            
+            .category-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Fixed Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>SOLYTEC</span>
+            </div>
+            <div class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="news.html">News</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="login.html"><i class="fas fa-user"></i> Log in</a>
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Hero Section -->
+        <div class="news-hero">
+            <h1><i class="fas fa-newspaper"></i> Solytec News</h1>
+            <p>Stay updated with the latest in soil technology, AI innovations, and sustainable agriculture</p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+            <button class="category-btn active" onclick="filterNews('all')">📰 All News</button>
+            <button class="category-btn" onclick="filterNews('featured')">⭐ Featured</button>
+            <button class="category-btn" onclick="filterNews('magazine')">📖 Magazine</button>
+            <button class="category-btn" onclick="filterNews('social')">📱 Social</button>
+        </div>
+
+        <!-- Featured Post (جريدة كبيرة) -->
+        <div class="featured-post" data-category="featured">
+            <div class="featured-image" style="background-image: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=2070&auto=format&fit=crop');"></div>
+            <div class="featured-content">
+                <span class="featured-badge">🌟 Breaking News</span>
+                <h2>Solytec Launches AI-Powered Soil Analysis Platform Across Egypt</h2>
+                <p>The new platform uses machine learning to analyze soil health in under 24 hours, helping farmers make data-driven decisions faster than ever before.</p>
+                <a href="#" class="read-more">Read full story <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- News Grid (بوستات وجرايد) -->
+        <div class="news-grid" id="newsGrid">
+            <div class="news-card" data-category="featured">
+                <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1589489873423-d1745278a5f7?q=80&w=2070&auto=format&fit=crop');"></div>
+                <div class="news-content">
+                    <div class="news-date"><i class="far fa-calendar-alt"></i> April 12, 2026</div>
+                    <h3>Soil Degradation: 40% of Agricultural Land at Risk</h3>
+                    <p>New report reveals urgent need for sustainable farming practices and AI-driven soil monitoring solutions.</p>
+                    <a href="#" class="read-more">Read more <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="featured">
+                <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2034&auto=format&fit=crop');"></div>
+                <div class="news-content">
+                    <div class="news-date"><i class="far fa-calendar-alt"></i> April 10, 2026</div>
+                    <h3>Solytec Partners with Cairo University for Soil Research</h3>
+                    <p>Collaboration aims to advance soil science education and provide cutting-edge tools for students and researchers.</p>
+                    <a href="#" class="read-more">Read more <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="magazine">
+                <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=2070&auto=format&fit=crop');"></div>
+                <div class="news-content">
+                    <div class="news-date"><i class="far fa-calendar-alt"></i> April 8, 2026</div>
+                    <h3>The Future of Agriculture: AI Meets Soil Science</h3>
+                    <p>How artificial intelligence is revolutionizing the way we understand and manage soil health.</p>
+                    <a href="#" class="read-more">Read more <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="magazine">
+                <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop');"></div>
+                <div class="news-content">
+                    <div class="news-date"><i class="far fa-calendar-alt"></i> April 5, 2026</div>
+                    <h3>5 Ways AI is Transforming Soil Analysis</h3>
+                    <p>From image recognition to predictive modeling, explore how technology is changing soil diagnostics.</p>
+                    <a href="#" class="read-more">Read more <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="social">
+                <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1973&auto=format&fit=crop');"></div>
+                <div class="news-content">
+                    <div class="news-date"><i class="far fa-calendar-alt"></i> April 3, 2026</div>
+                    <h3>Farmers Share Success Stories with Solytec</h3>
+                    <p>Real results from real farmers who improved their yields using our AI soil analysis platform.</p>
+                    <a href="#" class="read-more">Read more <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="social">
+                <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=2070&auto=format&fit=crop');"></div>
+                <div class="news-content">
+                    <div class="news-date"><i class="far fa-calendar-alt"></i> April 1, 2026</div>
+                    <h3>Solytec App Now Available on Mobile</h3>
+                    <p>Download our new mobile app to analyze soil from anywhere, anytime using your smartphone.</p>
+                    <a href="#" class="read-more">Read more <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Magazine Section (مجلة) -->
+        <div class="magazine-section" id="magazineSection">
+            <div class="magazine-header">
+                <h2><i class="fas fa-book-open"></i> Solytec Magazine</h2>
+                <a href="#" class="read-more">View all issues <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="magazine-grid">
+                <div class="magazine-card" data-category="magazine">
+                    <div class="magazine-image" style="background-image: url('https://images.unsplash.com/photo-1589489873423-d1745278a5f7?q=80&w=2070&auto=format&fit=crop');"></div>
+                    <div class="magazine-content">
+                        <div class="news-date"><i class="far fa-calendar-alt"></i> March 2026</div>
+                        <h3>Special Edition: Soil Restoration</h3>
+                        <p>How innovative techniques are bringing degraded lands back to life. Featuring expert interviews and case studies.</p>
+                        <a href="#" class="read-more">Download PDF <i class="fas fa-download"></i></a>
+                    </div>
+                </div>
+                <div class="magazine-card" data-category="magazine">
+                    <div class="magazine-image" style="background-image: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=2070&auto=format&fit=crop');"></div>
+                    <div class="magazine-content">
+                        <div class="news-date"><i class="far fa-calendar-alt"></i> February 2026</div>
+                        <h3>The AI Revolution in Agriculture</h3>
+                        <p>Exploring the intersection of technology and farming, and what it means for the future of food security.</p>
+                        <a href="#" class="read-more">Download PDF <i class="fas fa-download"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Media Posts -->
+        <div class="social-posts" id="socialSection">
+            <div class="social-header">
+                <h2><i class="fas fa-hashtag"></i> Latest from Social Media</h2>
+                <p>Follow us for daily updates and insights</p>
+            </div>
+            <div class="social-grid">
+                <div class="social-card" data-category="social">
+                    <div class="social-icon"><i class="fab fa-facebook"></i></div>
+                    <p>🌱 New feature alert! Our AI can now detect 12 different soil pollutants in under 10 seconds. #SoilTech #Solytec</p>
+                    <div class="social-date">2 hours ago · 1.2K likes</div>
+                </div>
+                <div class="social-card" data-category="social">
+                    <div class="social-icon"><i class="fab fa-twitter"></i></div>
+                    <p>Just published: How to interpret your soil analysis results in 5 simple steps. Read our latest blog post! 📊🌾</p>
+                    <div class="social-date">Yesterday · 856 likes</div>
+                </div>
+                <div class="social-card" data-category="social">
+                    <div class="social-icon"><i class="fab fa-instagram"></i></div>
+                    <p>📸 Behind the scenes: Our team testing new soil samples at the lab. Science in action! #SoilScience #Solytec</p>
+                    <div class="social-date">2 days ago · 2.3K likes</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-seedling"></i> Solytec</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Soil Science Street, Cairo</p>
+                <p><i class="fas fa-envelope"></i> info@solytec.com</p>
+                <p><i class="fas fa-phone"></i> +20 123 456 789</p>
+               
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-info-circle"></i> About Us</h3>
+                <a href="#mission">Our Mission</a>
+                <a href="#team">Team</a>
+                <a href="#careers">Careers</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-cogs"></i> Services</h3>
+                <a href="#analysis">Soil Analysis</a>
+                <a href="#consulting">Consulting</a>
+                <a href="#training">Training</a>
+                <a href="#research">Research</a>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-book"></i> Library</h3>
+                <a href="#articles">Articles</a>
+                <a href="#news">News</a>
+                <a href="#stories">Customer Stories</a>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-box"></i> Products</h3>
+                <a href="#lab">Lab in a Box</a>
+                <a href="#scanners">Scanners</a>
+            </div>
+
+            
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Solytec. All rights reserved. Made with ❤️ for soil intelligence</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light-mode')) {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+
+        // Filter News by Category
+        function filterNews(category) {
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show/hide based on category
+            if (category === 'all') {
+                document.querySelectorAll('.news-card').forEach(card => {
+                    card.style.display = 'block';
+                });
+                document.querySelector('.featured-post').style.display = 'grid';
+                document.getElementById('magazineSection').style.display = 'block';
+                document.getElementById('socialSection').style.display = 'block';
+            } else if (category === 'featured') {
+                document.querySelectorAll('.news-card').forEach(card => {
+                    card.style.display = card.getAttribute('data-category') === 'featured' ? 'block' : 'none';
+                });
+                document.querySelector('.featured-post').style.display = 'grid';
+                document.getElementById('magazineSection').style.display = 'none';
+                document.getElementById('socialSection').style.display = 'none';
+            } else if (category === 'magazine') {
+                document.querySelectorAll('.news-card').forEach(card => {
+                    card.style.display = card.getAttribute('data-category') === 'magazine' ? 'block' : 'none';
+                });
+                document.querySelector('.featured-post').style.display = 'none';
+                document.getElementById('magazineSection').style.display = 'block';
+                document.getElementById('socialSection').style.display = 'none';
+            } else if (category === 'social') {
+                document.querySelectorAll('.news-card').forEach(card => {
+                    card.style.display = card.getAttribute('data-category') === 'social' ? 'block' : 'none';
+                });
+                document.querySelector('.featured-post').style.display = 'none';
+                document.getElementById('magazineSection').style.display = 'none';
+                document.getElementById('socialSection').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

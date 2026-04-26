@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solytec · Log in</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        :root {
+            --bg-primary: #e8f3e9;
+            --text-primary: #1a3a2a;
+            --accent-primary: #2a8c4a;
+            --accent-secondary: #3fa86a;
+            --card-bg: rgba(230, 245, 235, 0.98);
+            --input-bg: #ffffff;
+            --shadow-color: rgba(0,0,0,0.1);
+        }
+
+        .dark-mode {
+            --bg-primary: #0b261b;
+            --text-primary: #f0f7e6;
+            --accent-primary: #3faa5e;
+            --accent-secondary: #7ed18c;
+            --card-bg: rgba(18, 38, 28, 0.9);
+            --input-bg: #1a2a1f;
+            --shadow-color: rgba(0,0,0,0.7);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #1a4a2e 100%);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0.8rem 2rem;
+            border-bottom: 2px solid var(--accent-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .logo i { font-size: 2rem; color: var(--accent-secondary); }
+        .logo span { font-size: 1.5rem; font-weight: bold; color: var(--accent-secondary); }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            background: var(--accent-primary);
+            color: #0b261b;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 2px solid var(--accent-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .main-content {
+            padding: 120px 2rem 4rem;
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 60px 20px 60px 20px;
+            padding: 2.5rem;
+            border: 2px solid var(--accent-secondary);
+            box-shadow: 0 25px 40px -12px var(--shadow-color);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .login-header i { font-size: 3rem; color: var(--accent-secondary); }
+        .login-header h1 { font-size: 2.2rem; color: var(--accent-secondary); }
+        .login-header p { color: var(--text-primary); opacity: 0.8; }
+
+        .input-group { margin-bottom: 1rem; }
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            background: var(--input-bg);
+            border: 2px solid var(--accent-secondary);
+            border-radius: 50px;
+            font-size: 1rem;
+            color: var(--text-primary);
+            outline: none;
+        }
+        .input-group input:focus { border-color: var(--accent-primary); }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent-primary);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #0b261b;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1rem;
+        }
+        .login-btn:hover { transform: scale(1.02); background: var(--accent-secondary); }
+
+        .separator {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        .separator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--accent-secondary);
+            opacity: 0.3;
+        }
+        .separator span {
+            background: var(--card-bg);
+            padding: 0 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .google-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: white;
+            border: 2px solid var(--accent-secondary);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #333;
+        }
+        .dark-mode .google-btn { background: #2a2a2a; color: white; }
+        .google-btn:hover { transform: scale(1.02); }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        .signup-link a { color: var(--accent-secondary); text-decoration: none; }
+
+        .footer {
+            background: var(--card-bg);
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+            border-top: 1px solid var(--accent-secondary);
+        }
+
+        @media (max-width: 700px) {
+            .header { flex-direction: column; gap: 0.5rem; }
+            .main-content { padding: 140px 1rem 3rem; }
+        }
+    </style>
+</head>
+<body class="light-mode">
+
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-seedling"></i>
+            <span>SOLYTEC</span>
+        </div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="news.html">News</a>
+            <a href="contact.html">Contact</a>
+            <a href="signup.html">Sign up</a>
+            <div class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-sign-in-alt"></i>
+                <h1>Welcome Back</h1>
+                <p>Sign in to your Solytec account</p>
+            </div>
+
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email Address">
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password">
+            </div>
+
+            <button class="login-btn" id="loginBtn">Log in</button>
+
+            <div class="separator">
+                <span>or</span>
+            </div>
+
+            <button class="google-btn" id="googleBtn">
+                <i class="fab fa-google"></i> Continue with Google
+            </button>
+
+            <div class="signup-link">
+                Don't have an account? <a href="signup.html">Sign up</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Solytec — soil intelligence</p>
+    </footer>
+
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+        // نفس البيانات اللي في signup.html
+        const supabaseUrl = 'https://wrmsumobzlgnqifhsipn.supabase.co';
+        const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndybXN1bW9iemxnbnFpZmhzaXBuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxNDc3MDIsImV4cCI6MjA5MjcyMzcwMn0.C2aemXnXvmPTkZKEKFZ7Mvx2Gcf56uyMrZwFvN27cU4';
+
+        const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light-mode')) {
+                body.classList.add('dark-mode');
+                body.classList.remove('light-mode');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                body.classList.add('light-mode');
+                body.classList.remove('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+
+        // تسجيل الدخول
+        const loginBtn = document.getElementById('loginBtn');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+
+        loginBtn.addEventListener('click', async () => {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (!email || !password) {
+                alert('Please enter email and password');
+                return;
+            }
+
+            try {
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+
+                if (error) {
+                    alert('Login failed: ' + error.message);
+                } else {
+                    alert('✅ Welcome back!');
+                    window.location.href = 'dashboard.html';
+                }
+            } catch (err) {
+                alert('Network error: ' + err.message);
+            }
+        });
+
+        // تسجيل الدخول بجوجل
+        const googleBtn = document.getElementById('googleBtn');
+        googleBtn.addEventListener('click', async () => {
+            try {
+                const { data, error } = await supabase.auth.signInWithOAuth({
+                    provider: 'google',
+                    options: { redirectTo: window.location.origin + '/dashboard.html' }
+                });
+                if (error) alert('Google error: ' + error.message);
+            } catch (err) {
+                alert('Network error: ' + err.message);
+            }
+        });
+    </script>
+</body>
+</html>

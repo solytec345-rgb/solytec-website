@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solytec · Sign Up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        :root {
+            --bg-primary: #e8f3e9;
+            --text-primary: #1a3a2a;
+            --accent-primary: #2a8c4a;
+            --accent-secondary: #3fa86a;
+            --card-bg: rgba(230, 245, 235, 0.98);
+            --input-bg: #ffffff;
+            --shadow-color: rgba(0,0,0,0.1);
+        }
+
+        .dark-mode {
+            --bg-primary: #0b261b;
+            --text-primary: #f0f7e6;
+            --accent-primary: #3faa5e;
+            --accent-secondary: #7ed18c;
+            --card-bg: rgba(18, 38, 28, 0.9);
+            --input-bg: #1a2a1f;
+            --shadow-color: rgba(0,0,0,0.7);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #1a4a2e 100%);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0.8rem 2rem;
+            border-bottom: 2px solid var(--accent-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .logo i { font-size: 2rem; color: var(--accent-secondary); }
+        .logo span { font-size: 1.5rem; font-weight: bold; color: var(--accent-secondary); }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            background: var(--accent-primary);
+            color: #0b261b;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 2px solid var(--accent-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .main-content {
+            padding: 120px 2rem 4rem;
+            max-width: 550px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .signup-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 60px 20px 60px 20px;
+            padding: 2.5rem;
+            border: 2px solid var(--accent-secondary);
+            box-shadow: 0 25px 40px -12px var(--shadow-color);
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .signup-header i { font-size: 3rem; color: var(--accent-secondary); }
+        .signup-header h1 { font-size: 2.2rem; color: var(--accent-secondary); }
+        .signup-header p { color: var(--text-primary); opacity: 0.8; }
+
+        .role-section { margin-bottom: 1.5rem; }
+        .role-title { font-weight: 600; margin-bottom: 0.8rem; }
+        .role-options { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .role-option { flex: 1; cursor: pointer; }
+        .role-option input { display: none; }
+        .role-label {
+            text-align: center;
+            padding: 1rem;
+            background: var(--input-bg);
+            border: 2px solid var(--accent-secondary);
+            border-radius: 30px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .role-option input:checked + .role-label {
+            background: var(--accent-primary);
+            color: #0b261b;
+        }
+        .role-label i { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; }
+
+        .input-group { margin-bottom: 1rem; }
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            background: var(--input-bg);
+            border: 2px solid var(--accent-secondary);
+            border-radius: 50px;
+            font-size: 1rem;
+            color: var(--text-primary);
+            outline: none;
+        }
+        .input-group input:focus { border-color: var(--accent-primary); }
+
+        .signup-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent-primary);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #0b261b;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1rem;
+        }
+        .signup-btn:hover { transform: scale(1.02); background: var(--accent-secondary); }
+
+        .separator {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        .separator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--accent-secondary);
+            opacity: 0.3;
+        }
+        .separator span {
+            background: var(--card-bg);
+            padding: 0 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .google-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: white;
+            border: 2px solid var(--accent-secondary);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #333;
+        }
+        .dark-mode .google-btn { background: #2a2a2a; color: white; }
+        .google-btn:hover { transform: scale(1.02); }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        .login-link a { color: var(--accent-secondary); text-decoration: none; }
+
+        .footer {
+            background: var(--card-bg);
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+            border-top: 1px solid var(--accent-secondary);
+        }
+
+        @media (max-width: 700px) {
+            .header { flex-direction: column; gap: 0.5rem; }
+            .main-content { padding: 140px 1rem 3rem; }
+            .role-options { flex-direction: column; }
+        }
+    </style>
+</head>
+<body class="light-mode">
+
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-seedling"></i>
+            <span>SOLYTEC</span>
+        </div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="news.html">News</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Log in</a>
+            <div class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="signup-card">
+            <div class="signup-header">
+                <i class="fas fa-user-plus"></i>
+                <h1>Create Account</h1>
+                <p>Join Solytec to start analyzing soil</p>
+            </div>
+
+            <div class="role-section">
+                <div class="role-title">I am a...</div>
+                <div class="role-options">
+                    <label class="role-option">
+                        <input type="radio" name="role" value="owner" checked>
+                        <div class="role-label">
+                            <i class="fas fa-tractor"></i>
+                            <span>Owner</span>
+                            <small>Land owner</small>
+                        </div>
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="role" value="buyer">
+                        <div class="role-label">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Buyer</span>
+                            <small>Investor</small>
+                        </div>
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="role" value="engineer">
+                        <div class="role-label">
+                            <i class="fas fa-hard-hat"></i>
+                            <span>Engineer</span>
+                            <small>Agri expert</small>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="fullName" placeholder="Full Name">
+            </div>
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email Address">
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password (min. 6)">
+            </div>
+            <div class="input-group">
+                <input type="password" id="confirmPassword" placeholder="Confirm Password">
+            </div>
+
+            <button class="signup-btn" id="signupBtn">Sign Up with Email</button>
+
+            <div class="separator">
+                <span>or</span>
+            </div>
+
+            <button class="google-btn" id="googleBtn">
+                <i class="fab fa-google"></i> Continue with Google
+            </button>
+
+            <div class="login-link">
+                Already have an account? <a href="login.html">Log in</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Solytec — soil intelligence</p>
+    </footer>
+
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+        // ✅ البيانات الصحيحة من Supabase
+        const supabaseUrl = 'https://wrmsumobzlgnqifhsipn.supabase.co';
+        const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndybXN1bW9iemxnbnFpZmhzaXBuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxNDc3MDIsImV4cCI6MjA5MjcyMzcwMn0.C2aemXnXvmPTkZKEKFZ7Mvx2Gcf56uyMrZwFvN27cU4';
+
+        const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light-mode')) {
+                body.classList.add('dark-mode');
+                body.classList.remove('light-mode');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                body.classList.add('light-mode');
+                body.classList.remove('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+
+        function getSelectedRole() {
+            const roles = document.querySelectorAll('input[name="role"]');
+            for (let r of roles) {
+                if (r.checked) return r.value;
+            }
+            return 'owner';
+        }
+
+        async function saveUserProfile(user, fullName, role, provider) {
+            const { error } = await supabase
+                .from('profiles')
+                .upsert({
+                    id: user.id,
+                    full_name: fullName,
+                    role: role,
+                    provider: provider,
+                    email: user.email,
+                    created_at: new Date().toISOString()
+                });
+            if (error) console.error('Error saving profile:', error);
+        }
+
+        // التسجيل بالإيميل
+        const signupBtn = document.getElementById('signupBtn');
+        const fullNameInput = document.getElementById('fullName');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmInput = document.getElementById('confirmPassword');
+
+        signupBtn.addEventListener('click', async () => {
+            const name = fullNameInput.value.trim();
+            const mail = emailInput.value.trim();
+            const pass = passwordInput.value.trim();
+            const confirm = confirmInput.value.trim();
+            const role = getSelectedRole();
+
+            if (!name) { alert('Please enter your full name 🌱'); return; }
+            if (!mail) { alert('Please enter your email 📧'); return; }
+            if (!pass || pass.length < 6) { alert('Password must be at least 6 characters'); return; }
+            if (pass !== confirm) { alert('Passwords do not match!'); return; }
+
+            const { data, error } = await supabase.auth.signUp({
+                email: mail,
+                password: pass,
+                options: { data: { full_name: name, role: role } }
+            });
+
+            if (error) {
+                alert('Error: ' + error.message);
+            } else {
+                await saveUserProfile(data.user, name, role, 'email');
+                alert(`✅ Welcome ${name}! Check your email to confirm.`);
+                window.location.href = 'login.html';
+            }
+        });
+
+        // التسجيل بجوجل
+        const googleBtn = document.getElementById('googleBtn');
+        googleBtn.addEventListener('click', async () => {
+            const { data, error } = await supabase.auth.signInWithOAuth({
+                provider: 'google',
+                options: { redirectTo: window.location.origin + '/dashboard.html' }
+            });
+            if (error) alert('Google error: ' + error.message);
+        });
+    </script>
+</body>
+</html>

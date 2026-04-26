@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solytec · About Us</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, 'Helvetica Neue', sans-serif;
+        }
+
+        /* Light mode (default now) */
+        :root {
+            --bg-primary: #e8f3e9;
+            --bg-secondary: rgba(200, 225, 210, 0.9);
+            --text-primary: #1a3a2a;
+            --text-secondary: #2a4a36;
+            --accent-primary: #2a8c4a;
+            --accent-secondary: #3fa86a;
+            --border-color: #4a9b6a;
+            --card-bg: rgba(230, 245, 235, 0.98);
+            --header-bg: rgba(220, 240, 225, 0.98);
+            --footer-bg: #c0ddcc;
+            --shadow-color: rgba(0,0,0,0.1);
+            --particle-color: #6b8f7c;
+        }
+
+        /* Dark mode */
+        .dark-mode {
+            --bg-primary: #0b261b;
+            --bg-secondary: rgba(12, 35, 22, 0.7);
+            --text-primary: #f0f7e6;
+            --text-secondary: #e2f0da;
+            --accent-primary: #3faa5e;
+            --accent-secondary: #7ed18c;
+            --border-color: #6aa57a;
+            --card-bg: rgba(18, 38, 28, 0.9);
+            --header-bg: rgba(8, 28, 18, 0.95);
+            --footer-bg: #0a2419;
+            --shadow-color: rgba(0,0,0,0.7);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Fixed Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0.8rem 2rem;
+            border-bottom: 2px solid var(--accent-secondary);
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--accent-secondary);
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(130deg, var(--accent-secondary), var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--accent-primary);
+            color: #0b261b;
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 2px solid var(--accent-secondary);
+            color: var(--text-primary);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg);
+            background: var(--accent-primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 120px 2rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Soil Story Animation */
+        .soil-story {
+            width: 100%;
+            height: 400px;
+            border-radius: 60px 20px 60px 20px;
+            overflow: hidden;
+            margin-bottom: 4rem;
+            position: relative;
+            box-shadow: 0 25px 40px -12px var(--shadow-color);
+            background: linear-gradient(180deg, #87CEEB 0%, #98D8E8 100%);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .soil-story:hover {
+            transform: scale(1.02);
+        }
+
+        /* Background ground */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: #8B5A2B;
+            overflow: hidden;
+        }
+
+        /* Polluted soil - ugly and full of waste */
+        .polluted-soil {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: #4A3B2A;
+            z-index: 2;
+            transition: opacity 1s ease;
+        }
+
+        .waste-item {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: wasteMove 3s infinite;
+        }
+
+        @keyframes wasteMove {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .waste1 { left: 10%; top: 20%; animation-delay: 0s; }
+        .waste2 { left: 30%; top: 40%; animation-delay: 0.5s; }
+        .waste3 { left: 50%; top: 30%; animation-delay: 1s; }
+        .waste4 { left: 70%; top: 25%; animation-delay: 1.5s; }
+        .waste5 { left: 90%; top: 45%; animation-delay: 2s; }
+
+        .crack-line {
+            position: absolute;
+            background: #2A1E0F;
+            width: 2px;
+            height: 30px;
+            transform: rotate(10deg);
+        }
+
+        .c1 { left: 20%; top: 40%; }
+        .c2 { left: 40%; top: 35%; transform: rotate(-5deg); }
+        .c3 { left: 60%; top: 45%; transform: rotate(15deg); }
+        .c4 { left: 80%; top: 38%; transform: rotate(-10deg); }
+
+        /* Data analysis overlay */
+        .data-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            z-index: 5;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .data-badge {
+            position: absolute;
+            background: var(--accent-primary);
+            color: #082012;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: dataPop 0.5s;
+        }
+
+        @keyframes dataPop {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .data1 { top: 20%; left: 20%; animation-delay: 0s; }
+        .data2 { top: 40%; left: 50%; animation-delay: 0.3s; }
+        .data3 { top: 60%; left: 30%; animation-delay: 0.6s; }
+        .data4 { top: 30%; left: 70%; animation-delay: 0.9s; }
+        .data5 { top: 70%; left: 80%; animation-delay: 1.2s; }
+
+        /* Sun */
+        .sun-cute {
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 60px;
+            height: 60px;
+            background: #FFD700;
+            border-radius: 50%;
+            box-shadow: 0 0 30px #FFA500;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            animation: sunGlow 2s infinite;
+        }
+
+        @keyframes sunGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .sun-cute:before {
+            content: '☀️';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+        }
+
+        /* Healthy soil */
+        .healthy-soil {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: #5C4033;
+            z-index: 3;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .grass-blade {
+            position: absolute;
+            bottom: 100%;
+            width: 4px;
+            height: 30px;
+            background: #7ED18C;
+            border-radius: 2px 2px 0 0;
+            transform-origin: bottom;
+            animation: grassWave 2s infinite;
+        }
+
+        @keyframes grassWave {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .g1 { left: 10%; height: 35px; animation-delay: 0s; }
+        .g2 { left: 20%; height: 25px; animation-delay: 0.3s; }
+        .g3 { left: 30%; height: 40px; animation-delay: 0.6s; }
+        .g4 { left: 40%; height: 30px; animation-delay: 0.9s; }
+        .g5 { left: 50%; height: 45px; animation-delay: 1.2s; }
+        .g6 { left: 60%; height: 35px; animation-delay: 1.5s; }
+        .g7 { left: 70%; height: 25px; animation-delay: 1.8s; }
+        .g8 { left: 80%; height: 40px; animation-delay: 2.1s; }
+        .g9 { left: 90%; height: 30px; animation-delay: 2.4s; }
+
+        /* Play button */
+        .play-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-primary);
+            color: #082012;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 20;
+            border: 2px solid var(--accent-secondary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Step indicator */
+        .step-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+        }
+
+        .step-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            transition: all 0.3s ease;
+        }
+
+        .step-dot.active {
+            background: var(--accent-secondary);
+            transform: scale(1.2);
+        }
+
+        /* Hero Section مع صورة */
+        .about-hero {
+            display: grid;
+            grid-template-columns: 1fr 0.8fr;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 5rem;
+            background: var(--bg-secondary);
+            backdrop-filter: blur(10px);
+            border-radius: 60px 20px 60px 20px;
+            padding: 2.5rem;
+            border: 1px solid var(--accent-secondary);
+            box-shadow: 0 25px 40px -12px var(--shadow-color);
+        }
+
+        .about-hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(130deg, var(--accent-secondary), var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-hero-content p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .hero-image {
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 40px 20px 40px 20px;
+            box-shadow: 0 15px 30px -10px var(--shadow-color);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 40px 20px 40px 20px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-secondary);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            color: var(--accent-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent-secondary);
+            border-radius: 2px;
+        }
+
+        /* Mission Grid */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .mission-card {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 40px 20px 40px 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-secondary);
+        }
+
+        .mission-icon {
+            font-size: 2.5rem;
+            color: var(--accent-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .mission-card h3 {
+            font-size: 1.8rem;
+            color: var(--accent-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .mission-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* Approach Summary */
+        .approach-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .approach-step {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 40px 20px 40px 20px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .approach-step:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-secondary);
+        }
+
+        .step-number-small {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #082012;
+            margin: 0 auto 1rem;
+        }
+
+        .approach-step i {
+            font-size: 2.5rem;
+            color: var(--accent-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .approach-step h4 {
+            font-size: 1.3rem;
+            color: var(--accent-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .approach-step p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Partners */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .partner-card {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-secondary);
+        }
+
+        .partner-icon {
+            font-size: 3rem;
+            color: var(--accent-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .partner-card h4 {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--footer-bg);
+            color: var(--text-primary);
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 4rem;
+            border-top: 3px solid var(--accent-secondary);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-secondary);
+            transform: translateX(5px);
+        }
+
+        .footer-section i {
+            color: var(--accent-secondary);
+            width: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            font-size: 1.8rem;
+            display: inline-block;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .stats-grid,
+            .partners-grid,
+            .approach-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .about-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .soil-story {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .stats-grid,
+            .partners-grid,
+            .mission-grid,
+            .approach-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .soil-story {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body class="light-mode">
+   
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>SOLYTEC</span>
+            </div>
+            <div class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="#contact">Contact Us</a>
+                <a href="#news">News</a>
+                <a href="login.html"><i class="fas fa-user"></i> Log in</a>
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Soil Story Animation -->
+        <div class="soil-story" id="soilStory" onclick="nextStep()">
+            <!-- Ground base -->
+            <div class="ground"></div>
+            
+            <!-- Polluted soil with waste (Step 1) -->
+            <div class="polluted-soil" id="pollutedSoil">
+                <div class="waste-item waste1">🧪</div>
+                <div class="waste-item waste2">🛢️</div>
+                <div class="waste-item waste3">🧴</div>
+                <div class="waste-item waste4">🥫</div>
+                <div class="waste-item waste5">🔋</div>
+                <div class="crack-line c1"></div>
+                <div class="crack-line c2"></div>
+                <div class="crack-line c3"></div>
+                <div class="crack-line c4"></div>
+            </div>
+            
+            <!-- Data overlay (Step 2) -->
+            <div class="data-overlay" id="dataOverlay">
+                <div class="data-badge data1">pH: 4.2</div>
+                <div class="data-badge data2">Pb: 95%</div>
+                <div class="data-badge data3">Salinity: 8.5</div>
+                <div class="data-badge data4">OM: 1.2%</div>
+                <div class="data-badge data5">N: 12ppm</div>
+            </div>
+            
+            <!-- Sun (Step 3) -->
+            <div class="sun-cute" id="sunCute"></div>
+            
+            <!-- Healthy soil with grass (Step 4) -->
+            <div class="healthy-soil" id="healthySoil">
+                <div class="grass-blade g1"></div>
+                <div class="grass-blade g2"></div>
+                <div class="grass-blade g3"></div>
+                <div class="grass-blade g4"></div>
+                <div class="grass-blade g5"></div>
+                <div class="grass-blade g6"></div>
+                <div class="grass-blade g7"></div>
+                <div class="grass-blade g8"></div>
+                <div class="grass-blade g9"></div>
+            </div>
+            
+            <!-- Step indicator -->
+            <div class="step-indicator">
+                <div class="step-dot active" id="step1"></div>
+                <div class="step-dot" id="step2"></div>
+                <div class="step-dot" id="step3"></div>
+                <div class="step-dot" id="step4"></div>
+            </div>
+            
+            <!-- Play button -->
+            <div class="play-btn" onclick="event.stopPropagation(); nextStep()">
+                <i class="fas fa-play"></i>
+            </div>
+        </div>
+
+        <!-- Hero Section مع صورة جوا -->
+        <div class="about-hero">
+            <div class="about-hero-content">
+                <h1>🌱 We Speak Soil, We Speak Data</h1>
+                <p>The world doesn't need more soil data , it needs intelligent systems that turn data into fast, actionable decisions. Agriculture is the backbone of the economy, yet landowners struggle with expensive and slow traditional lab testing.</p>
+                <p style="font-size: 1.2rem; color: var(--accent-secondary);">Solytec uses AI to make soil analysis faster, smarter, and accessible to everyone.</p>
+            </div>
+            <div class="hero-image">
+                <img src="https://th.bing.com/th/id/R.b2e607519fc4555a8c3de7a95c682f28?rik=0%2bfxl%2fwUr4WiOQ&pid=ImgRaw&r=0" alt="Healthy Soil">
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <div class="stat-number">40%</div>
+                <div class="stat-label">Global Land Degraded</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-tachometer-alt"></i></div>
+                <div class="stat-number">92%</div>
+                <div class="stat-label">Analysis Accuracy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-number">24h</div>
+                <div class="stat-label">Instant Results</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-number">250+</div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+        </div>
+
+        <!-- Our Mission -->
+        <h2 class="section-title">✨ Our Mission</h2>
+        <div class="mission-grid">
+            <div class="mission-card">
+                <div class="mission-icon"><i class="fas fa-bullseye"></i></div>
+                <h3>What We Do</h3>
+                <p>Users upload soil data (photos, color, texture) and our system uses Machine Learning to provide instant diagnostic insights. If needed, we connect you to specialized labs for deeper analysis.</p>
+            </div>
+            <div class="mission-card">
+                <div class="mission-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Our Promise</h3>
+                <p>We combine Business Information Systems with AI to provide a low-cost Decision Support System that saves time and money, helping engineers and landowners make data-driven decisions.</p>
+            </div>
+        </div>
+
+        <!-- Our Approach - Short Version -->
+        <h2 class="section-title">🔄 Our Approach</h2>
+        <div class="approach-summary">
+            <div class="approach-step">
+                <div class="step-number-small">1</div>
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h4>Upload</h4>
+                <p>Soil photos & data</p>
+            </div>
+            <div class="approach-step">
+                <div class="step-number-small">2</div>
+                <i class="fas fa-brain"></i>
+                <h4>AI Analyze</h4>
+                <p>Instant diagnosis</p>
+            </div>
+            <div class="approach-step">
+                <div class="step-number-small">3</div>
+                <i class="fas fa-file-alt"></i>
+                <h4>Report</h4>
+                <p>Problem + solution</p>
+            </div>
+            <div class="approach-step">
+                <div class="step-number-small">4</div>
+                <i class="fas fa-flask"></i>
+                <h4>Lab (if needed)</h4>
+                <p>Deep analysis</p>
+            </div>
+        </div>
+
+        <!-- Partners -->
+        <h2 class="section-title">🤝 Our Partners</h2>
+        <div class="partners-grid">
+            <div class="partner-card">
+                <div class="partner-icon"><i class="fas fa-university"></i></div>
+                <h4>Cairo University</h4>
+            </div>
+            <div class="partner-card">
+                <div class="partner-icon"><i class="fas fa-leaf"></i></div>
+                <h4>Ministry of Agriculture</h4>
+            </div>
+            <div class="partner-card">
+                <div class="partner-icon"><i class="fas fa-flask"></i></div>
+                <h4>Central Soil Lab</h4>
+            </div>
+            <div class="partner-card">
+                <div class="partner-icon"><i class="fas fa-seedling"></i></div>
+                <h4>FAO Egypt</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-seedling"></i> Solytec</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Soil Science Street, Cairo</p>
+                <p><i class="fas fa-envelope"></i> info@solytec.com</p>
+                <p><i class="fas fa-phone"></i> +20 123 456 789</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-info-circle"></i> About Us</h3>
+                <a href="#mission">Our Mission</a>
+                <a href="#team">Team</a>
+                <a href="#careers">Careers</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-cogs"></i> Services</h3>
+                <a href="#analysis">Soil Analysis</a>
+                <a href="#consulting">Consulting</a>
+                <a href="#training">Training</a>
+                <a href="#research">Research</a>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-book"></i> Library</h3>
+                <a href="#articles">Articles</a>
+                <a href="news.html">News</a>
+                <a href="#stories">Customer Stories</a>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-box"></i> Products</h3>
+                <a href="#lab">Lab in a Box</a>
+                <a href="#scanners">Scanners</a>
+            </div>
+
+           
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Solytec. All rights reserved. Made with ❤️ for soil intelligence</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light-mode')) {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+
+        // Soil Story Animation Steps
+        let currentStep = 1;
+        
+        const pollutedSoil = document.getElementById('pollutedSoil');
+        const dataOverlay = document.getElementById('dataOverlay');
+        const sunCute = document.getElementById('sunCute');
+        const healthySoil = document.getElementById('healthySoil');
+        
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const step4 = document.getElementById('step4');
+        
+        function nextStep() {
+            currentStep++;
+            
+            if (currentStep > 4) {
+                currentStep = 1;
+            }
+            
+            // Reset all
+            pollutedSoil.style.opacity = '1';
+            dataOverlay.style.opacity = '0';
+            sunCute.style.opacity = '0';
+            healthySoil.style.opacity = '0';
+            
+            step1.classList.remove('active');
+            step2.classList.remove('active');
+            step3.classList.remove('active');
+            step4.classList.remove('active');
+            
+            // Apply step
+            if (currentStep === 1) {
+                pollutedSoil.style.opacity = '1';
+                step1.classList.add('active');
+            } else if (currentStep === 2) {
+                pollutedSoil.style.opacity = '1';
+                dataOverlay.style.opacity = '1';
+                step2.classList.add('active');
+            } else if (currentStep === 3) {
+                pollutedSoil.style.opacity = '0.5';
+                dataOverlay.style.opacity = '0.5';
+                sunCute.style.opacity = '1';
+                step3.classList.add('active');
+            } else if (currentStep === 4) {
+                pollutedSoil.style.opacity = '0';
+                dataOverlay.style.opacity = '0';
+                sunCute.style.opacity = '1';
+                healthySoil.style.opacity = '1';
+                step4.classList.add('active');
+            }
+        }
+        
+        // Auto start animation
+        setInterval(() => {
+            nextStep();
+        }, 4000);
+    </script>
+</body>
+</html>

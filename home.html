@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solytec · soil intelligence</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, 'Helvetica Neue', sans-serif;
+        }
+
+        /* Light mode (default now) */
+        :root {
+            --bg-primary: #e8f3e9;
+            --bg-secondary: rgba(200, 225, 210, 0.9);
+            --text-primary: #1a3a2a;
+            --text-secondary: #2a4a36;
+            --accent-primary: #2a8c4a;
+            --accent-secondary: #3fa86a;
+            --border-color: #4a9b6a;
+            --card-bg: rgba(230, 245, 235, 0.98);
+            --header-bg: rgba(220, 240, 225, 0.98);
+            --footer-bg: #c0ddcc;
+            --shadow-color: rgba(0,0,0,0.1);
+            --particle-color: #6b8f7c;
+            --video-brightness: 0.8;
+            --overlay-start: rgba(200, 240, 210, 0.3);
+            --overlay-end: rgba(220, 245, 225, 0.8);
+        }
+
+        /* Dark mode */
+        .dark-mode {
+            --bg-primary: #0b261b;
+            --bg-secondary: rgba(12, 35, 22, 0.7);
+            --text-primary: #f0f7e6;
+            --text-secondary: #e2f0da;
+            --accent-primary: #3faa5e;
+            --accent-secondary: #7ed18c;
+            --border-color: #6aa57a;
+            --card-bg: rgba(18, 38, 28, 0.9);
+            --header-bg: rgba(8, 28, 18, 0.95);
+            --footer-bg: #0a2419;
+            --shadow-color: rgba(0,0,0,0.7);
+            --particle-color: #b7b78a;
+            --video-brightness: 0.5;
+            --overlay-start: rgba(30, 80, 50, 0.4);
+            --overlay-end: rgba(2, 20, 8, 0.85);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Fixed Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0.8rem 2rem;
+            border-bottom: 2px solid var(--accent-secondary);
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--accent-secondary);
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(130deg, var(--accent-secondary), var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--accent-primary);
+            color: #0b261b;
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 2px solid var(--accent-secondary);
+            color: var(--text-primary);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg);
+            background: var(--accent-primary);
+        }
+
+        /* Hero Section - فيديو بس من غير كلام */
+        .hero {
+            position: relative;
+            width: 100vw;
+            height: 80vh;
+            min-height: 500px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0;
+            padding-top: 80px;
+        }
+
+        #heroVideo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            filter: brightness(var(--video-brightness)) saturate(1.2);
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, var(--overlay-start) 0%, var(--overlay-end) 100%);
+            z-index: 1;
+        }
+
+        /* بقيت المحتوى تحت الفيديو */
+        .content-below {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 2rem 0 2rem;
+            color: var(--text-primary);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .brand i {
+            font-size: 3.5rem;
+            color: var(--accent-secondary);
+            filter: drop-shadow(0 0 12px var(--accent-primary));
+        }
+
+        .brand h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(130deg, var(--accent-secondary), var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brand span {
+            font-size: 1.2rem;
+            align-self: flex-end;
+            margin-bottom: 0.7rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .particle-field {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--particle-color);
+            opacity: 0.15;
+            border-radius: 50%;
+            filter: blur(3px);
+            animation: dust 16s infinite alternate ease-in-out;
+        }
+
+        @keyframes dust {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -30px) scale(1.3); }
+        }
+
+        .main-message {
+            max-width: 700px;
+            background: var(--bg-secondary);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 40px 40px 40px 8px;
+            padding: 2rem 2.5rem;
+            border-left: 8px solid var(--accent-secondary);
+            box-shadow: 0 25px 40px -12px var(--shadow-color);
+            transform: rotate(0.2deg);
+            transition: transform 0.3s ease;
+        }
+
+        .main-message:hover {
+            transform: rotate(0deg) scale(1.01);
+        }
+
+        .main-message h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .main-message p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            color: var(--text-secondary);
+        }
+
+        .glow-btn {
+            background: var(--accent-primary);
+            border: none;
+            color: #082012;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 0 20px var(--accent-secondary), 0 8px 14px var(--shadow-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--accent-secondary);
+        }
+
+        .glow-btn i {
+            font-size: 1.5rem;
+            color: #1e4f2a;
+        }
+
+        .glow-btn:hover {
+            background: var(--accent-secondary);
+            box-shadow: 0 0 35px var(--accent-primary), 0 10px 18px black;
+            transform: scale(1.03) translateY(-3px);
+        }
+
+        /* Soly Chatbot */
+        .soly-chat-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+        }
+
+        .soly-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--accent-primary), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 0 4px var(--accent-secondary);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.1, 1);
+            animation: pulse 2s infinite;
+            overflow: hidden;
+            border: 3px solid white;
+        }
+
+        .soly-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .soly-avatar i {
+            display: none;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 0 4px var(--accent-secondary); }
+            50% { box-shadow: 0 10px 40px rgba(0,0,0,0.4), 0 0 0 8px var(--accent-primary); }
+            100% { box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 0 4px var(--accent-secondary); }
+        }
+
+        .soly-avatar:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .chat-panel {
+            position: absolute;
+            bottom: 100px;
+            right: 0;
+            width: 350px;
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 30px 30px 20px 30px;
+            border: 2px solid var(--accent-secondary);
+            box-shadow: 0 30px 50px -12px black;
+            display: none;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .chat-panel.open {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateY(20px) scale(0.9); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .chat-header {
+            background: var(--accent-primary);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #082012;
+            border-bottom: 2px solid var(--accent-secondary);
+        }
+
+        .chat-header i {
+            font-size: 2rem;
+            background: #082012;
+            color: var(--accent-secondary);
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        .chat-header h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ai-badge {
+            background: #082012;
+            color: var(--accent-secondary);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .chat-body {
+            padding: 20px;
+            min-height: 200px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .soly-message {
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 20px 20px 20px 5px;
+            margin-bottom: 15px;
+            border: 1px solid var(--accent-secondary);
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 15px;
+            background: var(--header-bg);
+            border-top: 1px solid var(--accent-secondary);
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            background: var(--bg-primary);
+            border: 1px solid var(--accent-secondary);
+            border-radius: 50px;
+            padding: 12px 18px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .chat-input-area input::placeholder {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .chat-input-area button {
+            background: var(--accent-primary);
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            margin-left: 8px;
+            font-size: 1.3rem;
+            color: #082012;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input-area button:hover {
+            background: var(--accent-secondary);
+            transform: rotate(10deg);
+        }
+
+        /* Feature Grid - 4 columns on desktop */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .tile {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 40px 20px 40px 20px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            animation: tileGlow 4s infinite alternate;
+            box-shadow: 0 15px 30px -10px var(--shadow-color);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tile:nth-child(2) { animation-delay: 0.7s; }
+        .tile:nth-child(3) { animation-delay: 1.3s; }
+        .tile:nth-child(4) { animation-delay: 0.3s; }
+        .tile:nth-child(5) { animation-delay: 0.5s; }
+        .tile:nth-child(6) { animation-delay: 0.9s; }
+        .tile:nth-child(7) { animation-delay: 1.1s; }
+        .tile:nth-child(8) { animation-delay: 0.2s; }
+
+        @keyframes tileGlow {
+            0% { border-color: var(--border-color); box-shadow: 0 5px 20px rgba(70, 180, 100, 0.2); }
+            100% { border-color: var(--accent-secondary); box-shadow: 0 5px 40px rgba(120, 240, 150, 0.6); }
+        }
+
+        .tile:hover {
+            transform: translateY(-10px) rotate(0.5deg);
+            background: var(--accent-primary);
+            color: #082012;
+        }
+
+        .tile:hover i,
+        .tile:hover .number-badge {
+            color: #082012 !important;
+            background: var(--accent-secondary) !important;
+        }
+
+        .tile ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .tile li {
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .tile i {
+            color: var(--accent-secondary);
+            filter: drop-shadow(0 0 10px var(--accent-primary));
+            width: 20px;
+        }
+
+        .number-badge {
+            background: var(--accent-primary);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #082012;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .tile-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .tile-header h3 {
+            font-size: 1.5rem;
+            color: var(--accent-secondary);
+        }
+
+        .purpose-box {
+            background: var(--bg-primary);
+            padding: 0.6rem 1rem;
+            border-radius: 30px;
+            font-style: italic;
+            margin-top: 0.8rem;
+            border-left: 4px solid var(--accent-secondary);
+            font-size: 0.85rem;
+            line-height: 1.3;
+        }
+
+        .leaf {
+            position: absolute;
+            color: rgba(110, 200, 120, 0.25);
+            font-size: 2.5rem;
+            z-index: 3;
+            pointer-events: none;
+            animation: leafMove 18s infinite linear;
+        }
+
+        @keyframes leafMove {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.7); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-20vh) rotate(300deg) scale(1.3); opacity: 0; }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--footer-bg);
+            color: var(--text-primary);
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 4rem;
+            border-top: 3px solid var(--accent-secondary);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-secondary);
+            transform: translateX(5px);
+        }
+
+        .footer-section i {
+            color: var(--accent-secondary);
+            width: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            font-size: 1.8rem;
+            display: inline-block;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 1200px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .brand h1 { font-size: 2.5rem; }
+            .main-message h2 { font-size: 2rem; }
+            .nav-links { gap: 1rem; }
+            .nav-links a { font-size: 0.9rem; padding: 0.3rem 0.6rem; }
+            .header { padding: 0.5rem 1rem; }
+            .chat-panel { width: 300px; right: 0; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .hero { height: 50vh; min-height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>SOLYTEC</span>
+            </div>
+            <div class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="About.html">About Us</a>
+                <a href="#contact">Contact Us</a>
+                <a href="news.html">News</a>
+                <a href="login.html"><i class="fas fa-user"></i> Log in</a>
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section - فيديو بس من غير كلام -->
+    <div class="hero" id="home">
+        <video id="heroVideo" autoplay muted loop playsinline>
+            <source src="invideo.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+
+        <div class="leaf" style="left: 5%; animation-duration: 22s;">🍂</div>
+        <div class="leaf" style="left: 20%; animation-duration: 19s;">🌿</div>
+        <div class="leaf" style="left: 45%; animation-duration: 27s;">🍃</div>
+        <div class="leaf" style="left: 75%; animation-duration: 16s;">🌱</div>
+        <div class="leaf" style="left: 90%; animation-duration: 24s;">🍀</div>
+
+        <div class="particle-field" id="particle-field"></div>
+    </div>
+
+
+    <div class="content-below">
+        <div class="brand">
+            <i class="fas fa-seedling"></i>
+            <h1>SOLYTEC</h1>
+            <span>soil intelligence</span>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; margin-bottom: 2rem;">
+            <div class="main-message" style="flex: 1; margin-bottom: 0;">
+                <h2>Tap the Dirt, Feel the Flirt</h2>
+                <p><i class="fas fa-circle-nodes" style="color: var(--accent-secondary); margin-right: 10px;"></i> Watch real soil transformation with AI-powered remediation. Data-driven restoration for contaminated land.</p>
+                <button class="glow-btn" onclick="alert('📡 Request demo — full platform access')"><i class="fas fa-flask"></i> launch analyzer</button>
+            </div>
+            
+            
+            <div style="flex: 0.6; text-align: center;">
+                <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1973&auto=format&fit=crop" alt="Soil Health" style="width: 100%; max-width: 500px; border-radius: 30px;">
+            </div>
+        </div>
+    </div>
+   
+ 
+    <div class="feature-grid">
+        <div class="tile">
+            <div class="tile-header">
+                <div class="number-badge">1</div>
+                <h3>Data</h3>
+            </div>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Soil images uploaded</li>
+                <li><i class="fas fa-check-circle"></i> Color & texture inputs</li>
+                <li><i class="fas fa-check-circle"></i> Salinity indicator</li>
+                <li><i class="fas fa-check-circle"></i> Historical soil records</li>
+                <li><i class="fas fa-check-circle"></i> Lab analysis results</li>
+                <li><i class="fas fa-check-circle"></i> Land use data</li>
+            </ul>
+        </div>
+
+        <div class="tile">
+            <div class="tile-header">
+                <div class="number-badge">2</div>
+                <h3>Tools</h3>
+            </div>
+            <ul>
+                <li><i class="fas fa-cog"></i> AI & Machine Learning</li>
+                <li><i class="fas fa-cog"></i> Image Processing</li>
+                <li><i class="fas fa-cog"></i> Decision Support System</li>
+                <li><i class="fas fa-cog"></i> Business Info Systems</li>
+                <li><i class="fas fa-cog"></i> Dashboard & Visualization</li>
+            </ul>
+        </div>
+
+        <div class="tile">
+            <div class="tile-header">
+                <div class="number-badge">3</div>
+                <h3>UI</h3>
+            </div>
+            <p style="margin-bottom: 0.8rem; font-size: 0.9rem;"><i class="fas fa-desktop"></i> Web-based interface for soil data upload and analysis tracking.</p>
+            <div class="purpose-box">
+                <i class="fas fa-bullseye"></i> Simple & accessible UX
+            </div>
+        </div>
+
+        <div class="tile">
+            <div class="tile-header">
+                <div class="number-badge">4</div>
+                <h3>AI Engine</h3>
+            </div>
+            <p style="margin-bottom: 0.8rem; font-size: 0.9rem;"><i class="fas fa-brain"></i> Classifies soil type and detects degradation causes.</p>
+            <div class="purpose-box">
+                <i class="fas fa-bullseye"></i> Fast intelligent diagnostics
+            </div>
+        </div>
+
+        <div class="tile">
+            <div class="tile-header">
+                <div class="number-badge">5</div>
+                <h3>DSS</h3>
+            </div>
+            <p style="margin-bottom: 0.8rem; font-size: 0.9rem;"><i class="fas fa-chart-line"></i> Transforms AI outputs into practical recommendations.</p>
+            <div class="purpose-box">
+                <i class="fas fa-bullseye"></i> Informed data-driven decisions
+            </div>
+        </div>
+
+        <div class="tile">
+            <div class="tile-header">
+                <div class="number-badge">6</div>
+                <h3>Database</h3>
+            </div>
+            <p style="margin-bottom: 0.8rem; font-size: 0.9rem;"><i class="fas fa-database"></i> Centralized storage for all soil records and reports.</p>
+            <div class="purpose-box">
+                <i class="fas fa-bullseye"></i> Scalable organized system
+            </div>
+        </div>
+
+        <div class="tile">
+            <div class="tile-header">
+                <div class="number-badge">7</div>
+                <h3>Lab Integration</h3>
+            </div>
+            <p style="margin-bottom: 0.8rem; font-size: 0.9rem;"><i class="fas fa-flask"></i> Connects complex cases to certified labs.</p>
+            <div class="purpose-box">
+                <i class="fas fa-bullseye"></i> AI + lab validation
+            </div>
+        </div>
+
+        <div class="tile">
+            <div class="tile-header">
+                <div class="number-badge">8</div>
+                <h3>CRM</h3>
+            </div>
+            <p style="margin-bottom: 0.8rem; font-size: 0.9rem;"><i class="fas fa-users"></i> Manages leads, subscriptions & customer engagement.</p>
+            <div class="purpose-box">
+                <i class="fas fa-bullseye"></i> Business growth & retention
+            </div>
+        </div>
+    </div>
+
+    <!-- Soly Chatbot -->
+    <div class="soly-chat-container">
+        <div class="soly-avatar" id="solyAvatar">
+            <img src="soly.png" alt="Soly">
+        </div>
+        <div class="chat-panel" id="chatPanel">
+            <div class="chat-header">
+                <i class="fas fa-leaf"></i>
+                <h3>Soly <span class="ai-badge">AI</span></h3>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="soly-message">
+                    <span id="dynamicSolyMsg">🌱 مرحباً! I'm Soly, your AI soil assistant. Ask me about agriculture, soil pollution, or farming!</span>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="solyInput" placeholder="اسأل سولي عن الزراعة...">
+                <button id="solySendBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-seedling"></i> Solytec</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Soil Science Street, Cairo</p>
+                <p><i class="fas fa-envelope"></i> info@solytec.com</p>
+                <p><i class="fas fa-phone"></i> +20 123 456 789</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-info-circle"></i> About Us</h3>
+                <a href="#mission">Our Mission</a>
+                <a href="#team">Team</a>
+                <a href="#careers">Careers</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-cogs"></i> Services</h3>
+                <a href="#analysis">Soil Analysis</a>
+                <a href="#consulting">Consulting</a>
+                <a href="#training">Training</a>
+                <a href="#research">Research</a>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-book"></i> Library</h3>
+                <a href="#articles">Articles</a>
+                <a href="#news">News</a>
+                <a href="#stories">Customer Stories</a>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-box"></i> Products</h3>
+                <a href="#lab">Lab in a Box</a>
+                <a href="#scanners">Scanners</a>
+            </div>
+
+            
+            
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Solytec. All rights reserved. Made with ❤️ for soil intelligence</p>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // Generate particles
+            const particleField = document.getElementById('particle-field');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.floor(Math.random() * 30 + 10);
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = Math.random() * 20 + 12 + 's';
+                particleField.appendChild(particle);
+            }
+
+            // Theme Toggle - Light mode is default now
+            const themeToggle = document.getElementById('themeToggle');
+            const body = document.body;
+            
+            themeToggle.addEventListener('click', () => {
+                if (body.classList.contains('dark-mode')) {
+                    body.classList.remove('dark-mode');
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                } else {
+                    body.classList.add('dark-mode');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                }
+            });
+
+            // Soly Chatbot
+            const solyAvatar = document.getElementById('solyAvatar');
+            const chatPanel = document.getElementById('chatPanel');
+            
+            solyAvatar.addEventListener('click', (e) => {
+                e.stopPropagation();
+                chatPanel.classList.toggle('open');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!solyAvatar.contains(e.target) && !chatPanel.contains(e.target)) {
+                    chatPanel.classList.remove('open');
+                }
+            });
+
+            chatPanel.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+
+            // AI-Powered Soly Responses
+            const solyInput = document.getElementById('solyInput');
+            const sendBtn = document.getElementById('solySendBtn');
+            const dynamicMsgSpan = document.getElementById('dynamicSolyMsg');
+
+            const agriKnowledge = [
+                {
+                    keywords: ['hello', 'hi', 'hey', 'مرحبا', 'اهلا'],
+                    response: "👋 مرحباً! انا سولي، مساعدك الزراعي الذكي. اسألني عن أي حاجة تخص التربة والزراعة!"
+                },
+                {
+                    keywords: ['تربة', 'soil', 'pollution', 'تلوث'],
+                    response: "🌍 تحليل التلوث في التربة بيعتمد على عوامل كتير: الملوثات العضوية، المعادن الثقيلة، الميكروبات. انا بقدر اساعدك تحدد نوع التحليل المناسب لأرضك."
+                },
+                {
+                    keywords: ['heavy metal', 'معادن', 'رصاص', 'lead'],
+                    response: "🔬 المعادن الثقيلة زي الرصاص والزئبق والكادميوم بتأثر على خصوبة التربة. Solytec بيحلل نسبتها بدقة باستخدام AI والصور الطيفية."
+                },
+                {
+                    keywords: ['زراعة', 'agriculture', 'farming', 'محاصيل'],
+                    response: "🌾 الزراعة الذكية بتبدأ من تحليل التربة. احنا بنساعد المزارعين يحددوا احتياجات الأرض بالضبط: العناصر المفقودة، نسبة الملوحة، ونوع المحصول المناسب."
+                },
+                {
+                    keywords: ['مياه', 'water', 'ري', 'irrigation'],
+                    response: "💧 جودة المياه بتأثر مباشرة على التربة. بنقدم تحليل تفاعل المياه مع التربة واقتراحات لأنظمة الري الذكية."
+                },
+                {
+                    keywords: ['سماد', 'fertilizer', 'تسميد'],
+                    response: "🧪 التسميد الذكي: بناء على تحليل التربة، بنحدد بالضبط نوع وكمية السماد المطلوب - لا زيادة ولا نقصان."
+                },
+                {
+                    keywords: ['مناخ', 'climate', 'تغير مناخي'],
+                    response: "🌡️ تغير المناخ بيأثر على خصوبة التربة. بنوفر توقعات للتغيرات في التربة خلال ال 10 سنين الجاية بناء على نماذج مناخية."
+                },
+                {
+                    keywords: ['عضوي', 'organic', 'كمبوست', 'compost'],
+                    response: "🌱 الزراعة العضوية محتاجة تربة نقية. بنحدد نسبة المادة العضوية ونقدم خطط للتحول للزراعة العضوية."
+                }
+            ];
+
+            function getSolyResponse(question) {
+                const q = question.toLowerCase();
+                
+                for (let item of agriKnowledge) {
+                    if (item.keywords.some(keyword => q.includes(keyword))) {
+                        return item.response;
+                    }
+                }
+                
+                return "🤖 اسألني عن: التربة - الزراعة - المياه - التسميد - المناخ - الزراعة العضوية. انا هنا عشان اساعدك!";
+            }
+
+            function handleSolyMessage() {
+                let userText = solyInput.value.trim();
+                if (userText === '') {
+                    userText = "هاي";
+                }
+                
+                const response = getSolyResponse(userText);
+                dynamicMsgSpan.innerText = '💬 "' + userText + '" — ' + response;
+                solyInput.value = '';
+            }
+
+            sendBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                handleSolyMessage();
+            });
+
+            solyInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleSolyMessage();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

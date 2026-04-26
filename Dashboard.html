@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solytec · Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        :root {
+            --bg-primary: #e8f3e9;
+            --bg-secondary: #ffffff;
+            --text-primary: #1a3a2a;
+            --text-secondary: #2a4a36;
+            --accent-primary: #2a8c4a;
+            --accent-secondary: #3fa86a;
+            --border-color: #4a9b6a;
+            --card-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+            --danger: #e74c3c;
+            --warning: #f39c12;
+        }
+
+        .dark-mode {
+            --bg-primary: #0b261b;
+            --bg-secondary: #1a2a1f;
+            --text-primary: #f0f7e6;
+            --text-secondary: #c0e0c0;
+            --accent-primary: #3faa5e;
+            --accent-secondary: #7ed18c;
+            --border-color: #6aa57a;
+            --card-shadow: 0 10px 30px -10px rgba(0,0,0,0.4);
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-secondary);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0.8rem 2rem;
+            border-bottom: 2px solid var(--accent-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: var(--card-shadow);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .logo i { font-size: 2rem; color: var(--accent-secondary); }
+        .logo span { font-size: 1.5rem; font-weight: bold; color: var(--accent-secondary); }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--accent-primary);
+            color: #0b261b;
+        }
+
+        .theme-toggle {
+            background: var(--bg-primary);
+            border: 2px solid var(--accent-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .theme-toggle:hover { transform: rotate(180deg); }
+
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+        .logout-btn:hover { background: #c0392b; transform: scale(1.02); }
+
+        /* Main Content */
+        .main-content {
+            padding: 100px 2rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        .welcome-section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .welcome-text h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .user-avatar {
+            background: white;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .user-avatar i { font-size: 3rem; color: var(--accent-primary); }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--bg-secondary);
+            border-radius: 25px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        .stat-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .stat-icon i { font-size: 1.8rem; color: white; }
+        .stat-info h3 { font-size: 1.8rem; margin-bottom: 0.2rem; color: var(--accent-secondary); }
+        .stat-info p { color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* Upload Section */
+        .upload-section {
+            background: var(--bg-secondary);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        .upload-section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .upload-area {
+            border: 2px dashed var(--accent-secondary);
+            border-radius: 30px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .upload-area:hover { background: var(--bg-primary); }
+        .upload-area i { font-size: 3rem; color: var(--accent-secondary); margin-bottom: 1rem; }
+        .preview-area {
+            margin-top: 1.5rem;
+            display: none;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+        }
+        .preview-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 2px solid var(--accent-secondary);
+        }
+        .analyze-btn {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            display: none;
+            transition: 0.3s;
+        }
+        .analyze-btn:hover { transform: scale(1.02); background: var(--accent-secondary); }
+
+        /* History Section */
+        .history-section {
+            background: var(--bg-secondary);
+            border-radius: 30px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        .history-section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th { color: var(--accent-secondary); }
+        .status-badge {
+            background: var(--accent-primary);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        /* Welcome Modal */
+        @keyframes modalFadeIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .welcome-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s ease;
+        }
+        .welcome-modal.show {
+            visibility: visible;
+            opacity: 1;
+        }
+        .welcome-card {
+            background: var(--bg-secondary);
+            border-radius: 60px 20px 60px 20px;
+            padding: 2.5rem 3rem;
+            text-align: center;
+            max-width: 500px;
+            border: 2px solid var(--accent-secondary);
+            animation: modalFadeIn 0.5s ease-out;
+        }
+        .welcome-card i { font-size: 4rem; color: var(--accent-secondary); margin-bottom: 1rem; }
+        .welcome-card h2 { font-size: 2rem; margin-bottom: 0.5rem; color: var(--text-primary); }
+        .welcome-card p { margin-bottom: 1rem; color: var(--text-secondary); }
+        .welcome-card button {
+            background: var(--accent-primary);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1rem;
+            color: white;
+        }
+        .welcome-card button:hover { background: var(--accent-secondary); transform: scale(1.05); }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 700px) {
+            .header { flex-direction: column; gap: 0.5rem; padding: 0.5rem 1rem; }
+            .nav-links { justify-content: center; }
+            .main-content { padding: 120px 1rem 1rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .welcome-card { padding: 1.5rem; margin: 1rem; }
+        }
+    </style>
+</head>
+<body class="light-mode">
+
+    <!-- Modal الترحيبي -->
+    <div class="welcome-modal" id="welcomeModal">
+        <div class="welcome-card">
+            <i class="fas fa-hand-peace"></i>
+            <h2 id="modalUserName">Welcome!</h2>
+            <p id="modalUserRole">We're glad to have you here 🌱</p>
+            <p>Ready to analyze your soil and make data-driven decisions?</p>
+            <button id="closeModalBtn">Let's Start 🚀</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-seedling"></i>
+            <span>SOLYTEC</span>
+        </div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="news.html">News</a>
+            <a href="contact.html">Contact</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <div class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </div>
+            <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="welcome-section" id="welcomeSection">
+            <div class="welcome-text">
+                <h1 id="welcomeName">Welcome, User!</h1>
+                <p>Ready to analyze your soil and grow better?</p>
+            </div>
+            <div class="user-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="stat-info">
+                    <h3 id="totalAnalysis">0</h3>
+                    <p>Total Analysis</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-calendar-week"></i></div>
+                <div class="stat-info">
+                    <h3 id="lastAnalysis">-</h3>
+                    <p>Last Analysis</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-images"></i></div>
+                <div class="stat-info">
+                    <h3 id="totalImages">0</h3>
+                    <p>Images Uploaded</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-tractor"></i></div>
+                <div class="stat-info">
+                    <h3 id="userRole">-</h3>
+                    <p>Your Role</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="upload-section">
+            <div class="section-title">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Upload Soil Image</span>
+            </div>
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-camera"></i>
+                <p>Click or drag & drop to upload soil image</p>
+                <p style="font-size: 0.8rem;">JPG, PNG, JPEG (Max 5MB)</p>
+                <input type="file" id="fileInput" accept="image/*" style="display: none;">
+            </div>
+            <div class="preview-area" id="previewArea"></div>
+            <button class="analyze-btn" id="analyzeBtn">🔬 Analyze Soil</button>
+        </div>
+
+        <div class="history-section">
+            <div class="section-title">
+                <i class="fas fa-history"></i>
+                <span>Analysis History</span>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>Date</th><th>Soil Type</th><th>pH Level</th><th>Organic Matter</th><th>Status</th></tr>
+                </thead>
+                <tbody id="historyBody">
+                    <tr><td colspan="5" style="text-align: center;">No analysis yet. Upload your first soil image!</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+        // Supabase configuration
+        const supabaseUrl = 'https://wrmsumobzlgnqifhsipn.supabase.co';
+        const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndybXN1bW9iemxnbnFpZmhzaXBuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxNDc3MDIsImV4cCI6MjA5MjcyMzcwMn0.C2aemXnXvmPTkZKEKFZ7Mvx2Gcf56uyMrZwFvN27cU4';
+
+        const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+        let currentUser = null;
+        let currentFile = null;
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            document.body.classList.toggle('light-mode');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+
+        // Stagger Animation Function
+        function startStaggerAnimation() {
+            document.querySelector('.welcome-section').classList.add('show');
+            const elements = document.querySelectorAll('.stat-card, .upload-section, .history-section');
+            elements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('show');
+                }, index * 100);
+            });
+        }
+
+        // Load User Data
+        async function loadUser() {
+            const { data: { user }, error } = await supabase.auth.getUser();
+            if (error || !user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            currentUser = user;
+            document.getElementById('welcomeName').innerHTML = `Welcome, ${user.email.split('@')[0]}! 👋`;
+            await loadUserProfile(user.id);
+        }
+
+        // Load User Profile and Role
+        async function loadUserProfile(userId) {
+            const { data, error } = await supabase
+                .from('profiles')
+                .select('role')
+                .eq('id', userId)
+                .single();
+            
+            if (data) {
+                const roleMap = {
+                    owner: '👨‍🌾 Land Owner',
+                    buyer: '📈 Investor',
+                    engineer: '🔧 Agri Expert'
+                };
+                document.getElementById('userRole').innerHTML = roleMap[data.role] || data.role;
+                
+                // Show welcome modal only once per session
+                if (!sessionStorage.getItem('welcomed')) {
+                    sessionStorage.setItem('welcomed', 'true');
+                    const userName = currentUser.email.split('@')[0];
+                    document.getElementById('modalUserName').innerHTML = `Welcome, ${userName}! 👋`;
+                    document.getElementById('modalUserRole').innerHTML = roleMap[data.role] || '🌱 Soil Enthusiast';
+                    document.getElementById('welcomeModal').classList.add('show');
+                } else {
+                    startStaggerAnimation();
+                }
+            } else {
+                startStaggerAnimation();
+            }
+            
+            await loadAnalysisHistory(userId);
+        }
+
+        // Load Analysis History
+        async function loadAnalysisHistory(userId) {
+            const { data, error } = await supabase
+                .from('soil_analysis')
+                .select('*')
+                .eq('user_id', userId)
+                .order('created_at', { ascending: false });
+            
+            if (data && data.length > 0) {
+                document.getElementById('totalAnalysis').innerHTML = data.length;
+                document.getElementById('totalImages').innerHTML = data.length;
+                document.getElementById('lastAnalysis').innerHTML = new Date(data[0].created_at).toLocaleDateString();
+                
+                const historyBody = document.getElementById('historyBody');
+                historyBody.innerHTML = '';
+                data.forEach(analysis => {
+                    const row = `
+                        <tr>
+                            <td>${new Date(analysis.created_at).toLocaleDateString()}</td>
+                            <td>${analysis.soil_type || 'Sandy Loam'}</td>
+                            <td>${analysis.ph_level || '6.5'}</td>
+                            <td>${analysis.organic_matter || '2.3%'}</td>
+                            <td><span class="status-badge">✅ Completed</span></td>
+                        </tr>
+                    `;
+                    historyBody.innerHTML += row;
+                });
+            } else {
+                document.getElementById('totalAnalysis').innerHTML = '0';
+                document.getElementById('lastAnalysis').innerHTML = '-';
+                document.getElementById('totalImages').innerHTML = '0';
+            }
+        }
+
+        // Upload Functionality
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const previewArea = document.getElementById('previewArea');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.style.opacity = '0.7'; });
+        uploadArea.addEventListener('dragleave', () => uploadArea.style.opacity = '1');
+        uploadArea.addEventListener('drop', (e) => { e.preventDefault(); uploadArea.style.opacity = '1'; handleFile(e.dataTransfer.files[0]); });
+
+        fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+        function handleFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                alert('Please upload an image file (JPG, PNG, JPEG)');
+                return;
+            }
+            currentFile = file;
+            previewArea.innerHTML = '';
+            const img = document.createElement('img');
+            img.src = URL.createObjectURL(file);
+            img.className = 'preview-img';
+            previewArea.appendChild(img);
+            previewArea.style.display = 'flex';
+            analyzeBtn.style.display = 'block';
+        }
+
+        analyzeBtn.addEventListener('click', async () => {
+            if (!currentFile || !currentUser) return;
+            
+            analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Analyzing...';
+            analyzeBtn.disabled = true;
+            
+            // Simulate AI analysis
+            setTimeout(async () => {
+                const soilTypes = ['Sandy Loam', 'Clay Loam', 'Silty Clay', 'Loamy Sand', 'Peat Soil'];
+                const mockResults = {
+                    soil_type: soilTypes[Math.floor(Math.random() * soilTypes.length)],
+                    ph_level: (5.2 + Math.random() * 3).toFixed(1),
+                    organic_matter: (1 + Math.random() * 6).toFixed(1) + '%'
+                };
+                
+                const { error } = await supabase
+                    .from('soil_analysis')
+                    .insert({
+                        user_id: currentUser.id,
+                        soil_type: mockResults.soil_type,
+                        ph_level: mockResults.ph_level,
+                        organic_matter: mockResults.organic_matter,
+                        created_at: new Date().toISOString()
+                    });
+                
+                if (!error) {
+                    alert(`✅ Analysis Complete!\n\n🌱 Soil Type: ${mockResults.soil_type}\n🧪 pH Level: ${mockResults.ph_level}\n🪴 Organic Matter: ${mockResults.organic_matter}`);
+                    await loadAnalysisHistory(currentUser.id);
+                } else {
+                    alert('Error saving analysis: ' + error.message);
+                }
+                
+                analyzeBtn.innerHTML = '🔬 Analyze Soil';
+                analyzeBtn.disabled = false;
+                previewArea.style.display = 'none';
+                previewArea.innerHTML = '';
+                currentFile = null;
+            }, 2000);
+        });
+
+        // Close Modal and Start Animation
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            document.getElementById('welcomeModal').classList.remove('show');
+            startStaggerAnimation();
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            await supabase.auth.signOut();
+            window.location.href = 'login.html';
+        });
+
+        // Initialize
+        loadUser();
+    </script>
+</body>
+</html>
